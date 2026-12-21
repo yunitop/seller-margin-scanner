@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=420">
+  <title>SellerMargin Pro</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="brand">
+      <span class="logo">SM</span>
+      <div class="brand-txt">
+        <b data-i18n="brand"></b>
+        <small data-i18n="tagline"></small>
+      </div>
+    </div>
+    <select id="langSelect" aria-label="Language"></select>
+  </header>
+
+  <main>
+    <!-- ================= Detected product ================= -->
+    <section class="card" id="detectedCard">
+      <div class="card-head">
+        <b data-i18n="detectedTitle"></b>
+        <span class="pill green" id="detectedBadge" hidden></span>
+      </div>
+      <div class="muted" id="detectedNone" data-i18n="detectedNone"></div>
+      <div id="detectedBody" hidden>
+        <div class="det-title" id="detTitle"></div>
+        <div class="det-meta"><span id="detectedFrom"></span><span class="dot">·</span><b id="detPrice"></b></div>
+      </div>
+    </section>
+
+    <!-- ================= Calculator ================= -->
+    <section class="card">
+      <div class="card-head"><b data-i18n="calcTitle"></b></div>
+      <label class="f"><span data-i18n="productTitle"></span>
+        <input id="calcTitle" type="text" maxlength="200" data-i18n-ph="productTitlePh">
+      </label>
+      <div class="grid2">
+        <label class="f"><span data-i18n="price"></span>
+          <input id="calcPrice" type="number" step="any" min="0" inputmode="decimal" placeholder="0">
+        </label>
+        <label class="f"><span data-i18n="currency"></span>
+          <select id="calcCurrency"></select>
+        </label>
+      </div>
+      <div class="grid2">
+        <label class="f"><span data-i18n="platform"></span>
+          <select id="calcPlatform"></select>
+        </label>
+        <label class="f"><span data-i18n="platformFeePct"></span>
+          <div class="inline">
+            <input id="calcFee" type="number" step="0.1" min="0" max="100" inputmode="decimal">
+            <button type="button" class="mini" id="resetFee" data-i18n-title="resetFee">↺</button>
+          </div>
+        </label>
+      </div>
+      <div class="grid2">
+        <label class="f"><span data-i18n="cogs"></span>
+          <input id="calcCogs" type="number" step="any" min="0" inputmode="decimal" placeholder="0">
+        </label>
+        <label class="f"><span data-i18n="shipping"></span>
+          <input id="calcShipping" type="number" step="any" min="0" inputmode="decimal" placeholder="0">
+        </label>
+      </div>
+      <div class="grid2">
+        <label class="f"><span data-i18n="adPct"></span>
+          <input id="calcAd" type="number" step="0.1" min="0" max="100" inputmode="decimal" placeholder="0">
+        </label>
+        <label class="f"><span data-i18n="taxPct"></span>
+          <input id="calcTax" type="number" step="0.1" min="0" max="100" inputmode="decimal" placeholder="0">
+        </label>
+      </div>
+    </section>
+
+    <!-- ================= Results ================= -->
+    <section class="card">
+      <div class="card-head">
+        <b data-i18n="resultsTitle"></b>
+        <span class="pill pro" id="planBadge" hidden>PRO</span>
+      </div>
+      <div class="result-main">
+        <span data-i18n="netProfit"></span>
+        <b id="resNet">—</b>
+      </div>
+      <div class="result-grid">
+        <div class="rg"><span data-i18n="netMargin"></span><b id="resMargin">—</b></div>
+        <div class="rg"><span data-i18n="roi"></span><b id="resRoi">—</b><small data-i18n="roiHint"></small></div>
+        <div class="rg"><span data-i18n="breakEvenRoas"></span><b id="resBeRoas">—</b><small data-i18n="breakEvenHint"></small></div>
+      </div>
+      <div class="breakdown">
+        <div class="bline"><span data-i18n="platformFee"></span><b id="bdPlatform">—</b></div>
+        <div class="bline"><span data-i18n="adCost"></span><b id="bdAd">—</b></div>
+        <div class="bline"><span data-i18n="taxFee"></span><b id="bdTax">—</b></div>
+        <div class="bline"><span data-i18n="maxAdPct"></span><b id="bdMaxAd">—</b></div>
+        <div class="bline total"><span data-i18n="totalCosts"></span><b id="bdTotal">—</b></div>
+      </div>
+      <div class="fx-head">
+        <span class="lbl" data-i18n="convertedTitle"></span>
+        <span class="src" id="fxSrc"></span>
+      </div>
+      <div class="fx-grid" id="fxGrid">
+        <div class="fx-chip" data-fx="USD"><span>USD</span><b>—</b></div>
+        <div class="fx-chip" data-fx="KRW"><span>KRW</span><b>—</b></div>
+        <div class="fx-chip" data-fx="VND"><span>VND</span><b>—</b></div>
+        <div class="fx-chip" data-fx="TWD"><span>TWD</span><b>—</b></div>
+        <div class="fx-chip" data-fx="SGD"><span>SGD</span><b>—</b></div>
+        <div class="fx-chip" data-fx="JPY"><span>JPY</span><b>—</b></div>
+      </div>
+      <div class="fx-meta">
+        <span id="fxTime"></span>
+        <button type="button" class="linkish" id="refreshRates" data-i18n="refreshFx"></button>
+      </div>
+    </section>
+
+    <!-- ================= Sourcing candidates ================= -->
+    <section class="card" id="candCard">
+      <div class="card-head">
+        <b data-i18n="candidatesTitle"></b>
+        <span class="count" id="savedCount"></span>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn primary" id="saveCurrent" data-i18n="saveCurrent"></button>
+        <button type="button" class="btn" id="exportCsv">
+          <span data-i18n="exportCsv"></span>
+          <span class="pill pro mini-pill" id="csvLock" hidden>PRO</span>
+        </button>
+      </div>
+      <div class="toast" id="candToast" hidden></div>
+      <div id="savedList"></div>
+      <div class="muted" id="noCandidates" data-i18n="noCandidates"></div>
+    </section>
+
+    <!-- ================= Reverse search ================= -->
+    <section class="card">
+      <div class="card-head"><b data-i18n="reverseTitle"></b></div>
+      <label class="f"><span data-i18n="keyword"></span>
+        <div class="inline">
+          <input id="keyword" type="text" data-i18n-ph="keywordPh">
+          <button type="button" class="mini" id="kwReset" title="↺">↺</button>
+        </div>
+      </label>
+      <div class="cmp-grid">
+        <button type="button" class="cmp-btn" data-cmp="aliexpress"><span data-i18n="revAliexpress"></span><span class="arr">↗</span></button>
+        <button type="button" class="cmp-btn" data-cmp="amazon"><span data-i18n="revAmazon"></span><span class="arr">↗</span></button>
+        <button type="button" class="cmp-btn" data-cmp="shopee"><span data-i18n="revShopee"></span><span class="arr">↗</span></button>
+        <button type="button" class="cmp-btn" data-cmp="coupang"><span data-i18n="revCoupang"></span><span class="arr">↗</span></button>
+      </div>
+      <div class="hint" data-i18n="revHint"></div>
+    </section>
+
+    <!-- ================= Pro license ================= -->
+    <section class="card" id="proCard">
+      <div class="card-head">
+        <b data-i18n="proTitle"></b>
+        <span class="pill" id="proPlanPill"></span>
+      </div>
+      <div class="pro-status" id="proStatus">
+        <b id="proStatusTitle"></b>
+        <span id="proStatusSub"></span>
+      </div>
+      <div id="proForm">
+        <div class="inline">
+          <input id="licenseKey" type="text" autocomplete="off" spellcheck="false" data-i18n-ph="licensePh">
+          <button type="button" class="btn primary sm" id="verifyLicense" data-i18n="verify"></button>
+        </div>
+        <div class="toast" id="licenseMsg" hidden></div>
+        <div class="pro-actions">
+          <a id="getPro" class="linkish" target="_blank" rel="noopener" data-i18n="getPro"></a>
+        </div>
+      </div>
+      <div id="proActiveBox" hidden>
+        <div class="toast ok" id="proActiveMsg"></div>
+        <button type="button" class="linkish danger" id="deactivate" data-i18n="deactivate"></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <a href="privacy.html" target="_blank" rel="noopener" data-i18n="privacy"></a>
+    <span id="ver"></span>
+  </footer>
+</div>
+<script src="../config.js"></script>
+<script src="../lib/core.js"></script>
+<script src="../lib/i18n.js"></script>
+<script src="../lib/store.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

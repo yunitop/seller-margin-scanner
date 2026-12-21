@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — SellerMargin Pro</title>
+  <style>
+    :root { --ink:#0f172a; --text:#1f2937; --muted:#64748b; --line:#e5e7eb; --soft:#f8fafc; --green:#047857; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff; color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Pretendard", "Noto Sans KR", "Hiragino Sans", "Microsoft JhengHei", Roboto, Arial, sans-serif; font-size: 15px; line-height: 1.65; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 36px 22px 60px; }
+    .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+    .logo { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, #059669, #0f172a); color: #fff; font: 800 12px/36px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; text-align: center; }
+    .brand b { font-size: 15px; color: var(--ink); letter-spacing: -.01em; }
+    .brand small { display: block; color: var(--muted); font-size: 12px; }
+    h1 { font-size: 30px; letter-spacing: -.03em; color: var(--ink); margin: 0 0 4px; line-height: 1.15; }
+    .updated { color: var(--muted); font-size: 13px; margin-bottom: 22px; }
+    h2 { font-size: 18px; letter-spacing: -.015em; color: var(--ink); margin: 30px 0 8px; }
+    h3 { font-size: 15px; color: var(--ink); margin: 18px 0 6px; }
+    p, li { color: var(--text); }
+    ul { padding-left: 20px; }
+    .tldr { background: var(--soft); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin: 18px 0 8px; }
+    .tldr b { color: var(--ink); }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+    .card { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+    .card b { display: block; color: var(--ink); font-size: 13.5px; margin-bottom: 3px; }
+    .card span { font-size: 13px; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13.5px; }
+    th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: var(--soft); color: var(--ink); }
+    code { background: var(--soft); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; font-size: 12.5px; }
+    a { color: var(--green); }
+    .foot { margin-top: 34px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <span class="logo">SM</span>
+    <div><b>SellerMargin Pro</b><small>Shopee · Amazon · Coupang · Lazada profit scanner</small></div>
+  </div>
+  <h1>Privacy Policy</h1>
+  <div class="updated">Effective date: December 21, 2026 · Version 1.0.0</div>
+
+  <div class="tldr">
+    <b>Short version:</b> SellerMargin Pro runs entirely in your browser. It has no developer server, no account,
+    no analytics, no advertising SDK and no tracking. The prices, costs and sourcing candidates you enter stay in your
+    own browser's local storage. The only network requests are optional exchange-rate lookups, a Gumroad license check
+    when you activate Pro, and the marketplace pages you choose to open.
+  </div>
+
+  <h2>1. Information we collect</h2>
+  <p><b>We do not collect, transmit, sell or share any personal information.</b> The developer never receives your
+  browsing history, the products you view, your cost inputs, your saved candidates or your license key.</p>
+
+  <h2>2. Information stored on your device</h2>
+  <p>SellerMargin Pro uses the Chrome <code>storage</code> permission to keep the following locally in
+  <code>chrome.storage.local</code> on your device:</p>
+  <table>
+    <tr><th>Stored item</th><th>Purpose</th></tr>
+    <tr><td>Language and calculator defaults (COGS, shipping, ad %, tax %, fee presets)</td><td>So your margin settings are ready the next time you open the widget or popup.</td></tr>
+    <tr><td>Saved sourcing candidates (product title, product URL, price, currency, cost inputs, calculated margin/ROAS, conversions)</td><td>Your personal sourcing list; you can delete any item at any time in the popup.</td></tr>
+    <tr><td>Exchange-rate cache (rates + timestamp)</td><td>Offline fallback so conversions still work without internet.</td></tr>
+    <tr><td>Pro license record (license key, buyer email and product name returned by Gumroad, verification time) — only if you activate Pro</td><td>To remember that Pro is unlocked on this device.</td></tr>
+  </table>
+  <p>This local data is not synced to any cloud service and is removed when you uninstall the extension (or when you
+  delete the items / deactivate the license in the popup).</p>
+
+  <h2>3. Network requests</h2>
+  <ul>
+    <li><b>Exchange rates</b> — <code>open.er-api.com</code> (primary) and <code>cdn.jsdelivr.net</code> (fallback mirror).
+    The extension requests public USD exchange-rate tables roughly once every 12 hours. No product, cost or personal
+    data is sent with these requests (only the standard HTTP request metadata such as your IP address, as with any web request).</li>
+    <li><b>Gumroad license verification</b> — <code>api.gumroad.com/v2/licenses/verify</code> is contacted <b>only</b>
+    when you press “Activate Pro” and enter a license key. The license key you enter is sent to Gumroad to verify the
+    purchase; Gumroad's own privacy policy applies to that request.</li>
+    <li><b>Marketplace links</b> — when you click a reverse-search button (AliExpress, Amazon, Shopee, Coupang), the
+    “Get Pro on Gumroad” link or a saved candidate, the extension opens the corresponding website in a new tab. That
+    website's own privacy policy applies once you visit it.</li>
+  </ul>
+  <p>No other connections are made. The extension does not load remote code or scripts.</p>
+
+  <h2>4. Permissions and why they are needed</h2>
+  <table>
+    <tr><th>Permission</th><th>Why</th></tr>
+    <tr><td><code>storage</code></td><td>Save your calculator defaults, sourcing candidates, FX cache and optional license record locally.</td></tr>
+    <tr><td><code>activeTab</code></td><td>When you open the popup, read the URL / product card of the product page you are viewing.</td></tr>
+    <tr><td>Content script on supported marketplaces (shopee.vn, shopee.sg, shopee.tw, shopee.co.th, shopee.com.my, shopee.ph, lazada.vn, amazon.com, amazon.co.jp, coupang.com)</td><td>Read the displayed product title and price on the product page you open and show the floating margin widget. This happens locally in your browser; the page data is never sent to the developer.</td></tr>
+    <tr><td>Host permissions for <code>open.er-api.com</code>, <code>cdn.jsdelivr.net</code>, <code>api.gumroad.com</code></td><td>Fetch exchange rates and verify a Pro license key when you ask for it.</td></tr>
+  </table>
+
+  <h2>5. Data sharing and sale</h2>
+  <p>We do not sell, rent, trade or share your data with third parties. There are no advertising networks or
+  third-party analytics in the extension. We do not use your data for creditworthiness or lending purposes, and we do
+  not use it for any purpose unrelated to the extension's single purpose (calculating seller margins and sourcing
+  candidates).</p>
+
+  <h2>6. Your choices and data deletion</h2>
+  <ul>
+    <li>Delete individual sourcing candidates with the “Remove” button in the popup.</li>
+    <li>Remove the Pro license from this device with “Deactivate on this device”.</li>
+    <li>Clear all cached data, defaults and candidates by removing/uninstalling the extension in <code>chrome://extensions</code>.</li>
+  </ul>
+
+  <h2>7. Children's privacy</h2>
+  <p>SellerMargin Pro is a business productivity tool intended for sellers and is not directed to children under 13.
+  We do not knowingly collect information from children.</p>
+
+  <h2>8. Changes to this policy</h2>
+  <p>If this policy changes, the updated version will be published at this page with a new effective date and, where
+  appropriate, noted in the extension's update notes.</p>
+
+  <h2>9. Contact</h2>
+  <p>Questions about this privacy policy: <a href="mailto:yunitop@gmail.com">yunitop@gmail.com</a></p>
+
+  <h2 lang="ko">한국어 요약</h2>
+  <p lang="ko">SellerMargin Pro는 모든 계산을 사용자 브라우저 안에서 처리하며, 개발자 서버로 개인정보나 상품 정보를 수집·전송하지
+  않습니다. 언어·계산 기본값, 저장한 소싱 후보, 환율 캐시, (Pro 활성화 시) 라이선스 확인 정보만 사용자의 기기
+  (<code>chrome.storage.local</code>)에 저장됩니다. 외부 요청은 무료 환율 API(open.er-api.com / jsDelivr) 조회,
+  Pro 활성화 시 Gumroad 라이선스 검증, 사용자가 클릭한 비교 검색 링크 열기뿐입니다. 광고·분석 도구는 없으며, 저장된
+  후보 삭제·라이선스 비활성화·확장프로그램 제거로 언제든 데이터를 지울 수 있습니다. 문의: yunitop@gmail.com</p>
+
+  <div class="foot">SellerMargin Pro v1.0.0 · This policy applies to the SellerMargin Pro Chrome extension and its popup and widget.</div>
+</div>
+</body>
+</html>

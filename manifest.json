@@ -1,0 +1,62 @@
+{
+  "manifest_version": 3,
+  "name": "SellerMargin Pro — Shopee · Amazon · Coupang · Lazada Margin Scanner",
+  "short_name": "SellerMargin Pro",
+  "version": "1.0.0",
+  "description": "Real-time net profit, margin, ROI, break-even ROAS & FX for Shopee, Lazada, Amazon and Coupang sellers. 5 languages.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "SellerMargin Pro",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": [
+    "https://open.er-api.com/*",
+    "https://cdn.jsdelivr.net/*",
+    "https://api.gumroad.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://shopee.vn/*",
+        "https://*.shopee.vn/*",
+        "https://shopee.sg/*",
+        "https://*.shopee.sg/*",
+        "https://shopee.tw/*",
+        "https://*.shopee.tw/*",
+        "https://shopee.co.th/*",
+        "https://*.shopee.co.th/*",
+        "https://shopee.com.my/*",
+        "https://*.shopee.com.my/*",
+        "https://shopee.ph/*",
+        "https://*.shopee.ph/*",
+        "https://lazada.vn/*",
+        "https://*.lazada.vn/*",
+        "https://amazon.com/*",
+        "https://www.amazon.com/*",
+        "https://*.amazon.com/*",
+        "https://amazon.co.jp/*",
+        "https://www.amazon.co.jp/*",
+        "https://*.amazon.co.jp/*",
+        "https://coupang.com/*",
+        "https://www.coupang.com/*",
+        "https://*.coupang.com/*"
+      ],
+      "js": ["config.js", "lib/core.js", "lib/i18n.js", "lib/store.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "minimum_chrome_version": "111"
+}
