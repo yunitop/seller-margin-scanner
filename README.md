@@ -1,5 +1,8 @@
 # SellerMargin Pro — Shopee · Amazon · Coupang · Lazada Margin Scanner
 
+[![GitHub](https://img.shields.io/badge/GitHub-yunitop%2Fseller--margin--scanner-0f172a)](https://github.com/yunitop/seller-margin-scanner)
+[![Privacy Policy](https://img.shields.io/badge/privacy-policy-059669)](https://yunitop.github.io/seller-margin-scanner/privacy.html)
+
 A zero-server **Manifest V3 Chrome extension** that shows real seller profit on marketplace product pages.
 Open a product on Shopee (VN/SG/TW/TH/MY/PH), Lazada VN, Amazon (US/JP) or Coupang KR — a minimal white floating
 widget detects the price, currency and title, then calculates net profit, net margin, ROI, break-even ROAS,
@@ -94,13 +97,13 @@ Testing at `/workspace/.tools/chrome/chrome-linux64/chrome` (with `LD_LIBRARY_PA
 ## Publishing checklist
 
 1. Create the Gumroad product and set `GUMROAD_PRODUCT_ID` (or keep permalink `seller-margin-pro`) in `config.js`.
-2. Host `privacy.html` at a public URL and paste it into the Chrome Web Store privacy tab.
+2. Privacy policy URL (already hosted via GitHub Pages): `https://yunitop.github.io/seller-margin-scanner/privacy.html` — paste it into the Chrome Web Store privacy tab.
 3. Build the ZIP (`tools/build_zip.py` → `downloads/seller-margin-scanner-v1.0.0.zip`).
 4. Upload the 1280×800 PNG screenshots from `downloads/seller-margin-scanner-*.png`.
 5. Use the copy and permission justifications in `STORE_LISTING.md`.
 
 ## Privacy
 
-See [privacy.html](privacy.html). All user data stays in `chrome.storage.local`; no developer server, no analytics,
+See [privacy.html](privacy.html) (hosted: https://yunitop.github.io/seller-margin-scanner/privacy.html). All user data stays in `chrome.storage.local`; no developer server, no analytics,
 no ads, no tracking. Network requests: FX rates (`open.er-api.com`, `cdn.jsdelivr.net`), optional Gumroad license
 verification, and the links the user clicks.

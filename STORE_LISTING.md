@@ -3,7 +3,8 @@
 > 상품명: **SellerMargin Pro — Shopee · Amazon · Coupang · Lazada Margin Scanner**
 > 버전: 1.0.0 · 카테고리: Productivity → Tools (보조: Shopping)
 > 제출 ZIP: `downloads/seller-margin-scanner-v1.0.0.zip`
-> 개인정보 처리방침: `privacy.html` (확장프로그램 내 `chrome-extension://<id>/privacy.html`, 호스팅 시 GitHub Pages/Notion 등 공개 URL로도 게시)
+> 개인정보 처리방침: `privacy.html` — 공개 URL: **https://yunitop.github.io/seller-margin-scanner/privacy.html** (GitHub Pages, HTTP 200 확인), 확장프로그램 내 `chrome-extension://<id>/privacy.html`
+> GitHub: https://github.com/yunitop/seller-margin-scanner (public)
 
 ---
 
@@ -93,7 +94,7 @@ comparison searches.
 - **Does the extension collect or use personal or sensitive user data?** No (only local storage of user-entered data; license key + buyer email are transmitted to Gumroad only when the user activates Pro — declare “Authentication information” only if the console requires it; the license key is not stored on any developer server).
 - **Data usage / sale**: No sale to third parties; no use for creditworthiness or lending; no use unrelated to single purpose.
 - **Remote code**: **No** — all JavaScript is bundled in the package; no eval, no remote scripts.
-- **Privacy policy URL**: host `privacy.html` (e.g. GitHub Pages) and paste the URL.
+- **Privacy policy URL**: `https://yunitop.github.io/seller-margin-scanner/privacy.html` (live, HTTP 200).
 
 ## 7. Assets checklist
 
@@ -118,6 +119,7 @@ comparison searches.
 - **Pro**: unlimited candidates + CSV export. Sold via **Gumroad** (`GUMROAD_URL` in `config.js`).
 - Before publishing: create the Gumroad product and paste its `product_id` into `config.js → GUMROAD_PRODUCT_ID`
   (or confirm the permalink `seller-margin-pro`). Verification endpoint: `POST https://api.gumroad.com/v2/licenses/verify`.
+- Chrome Web Store 개인정보 처리방침 URL: `https://yunitop.github.io/seller-margin-scanner/privacy.html`
 
 ## 9. Review notes (심사 참고)
 
