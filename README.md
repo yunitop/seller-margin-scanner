@@ -96,9 +96,9 @@ Testing at `/workspace/.tools/chrome/chrome-linux64/chrome` (with `LD_LIBRARY_PA
 
 ## Publishing checklist
 
-1. Create the Gumroad product and set `GUMROAD_PRODUCT_ID` (or keep permalink `seller-margin-pro`) in `config.js`.
+1. Gumroad product is live (`https://goodpicklab.gumroad.com/l/seller-margin-pro`); its `product_id` is set in `config.js`.
 2. Privacy policy URL (already hosted via GitHub Pages): `https://yunitop.github.io/seller-margin-scanner/privacy.html` — paste it into the Chrome Web Store privacy tab.
-3. Build the ZIP (`tools/build_zip.py` → `downloads/seller-margin-scanner-v1.0.1.zip`).
+3. Build the ZIP (`tools/build_zip.py` → `downloads/seller-margin-scanner-v<manifest version>.zip`).
 4. Upload the 1280×800 PNG screenshots from `downloads/seller-margin-scanner-*.png`.
 5. Use the copy and permission justifications in `STORE_LISTING.md`.
 

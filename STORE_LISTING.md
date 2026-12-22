@@ -1,8 +1,8 @@
 # SellerMargin Pro — Chrome Web Store 등록 패키지
 
 > 상품명: **SellerMargin Pro — Shopee · Amazon · Coupang · Lazada Margin Scanner**
-> 버전: 1.0.1 · 카테고리: Productivity → Tools (보조: Shopping)
-> 제출 ZIP: `downloads/seller-margin-scanner-v1.0.1.zip`
+> 버전: 1.0.2 · 카테고리: Productivity → Tools (보조: Shopping)
+> 제출 ZIP: `downloads/seller-margin-scanner-v1.0.2.zip` (CWS 심사 중 제출본은 1.0.1 — 승인 후 1.0.2로 재제출 예정)
 > 개인정보 처리방침: `privacy.html` — 공개 URL: **https://yunitop.github.io/seller-margin-scanner/privacy.html** (GitHub Pages, HTTP 200 확인), 확장프로그램 내 `chrome-extension://<id>/privacy.html`
 > GitHub: https://github.com/yunitop/seller-margin-scanner (public)
 
@@ -115,7 +115,7 @@ comparison searches.
 | Screenshot 3 — Coupang KR product page with floating widget | `downloads/seller-margin-scanner-widget-coupang.png` | ✅ 1280×800 |
 | Screenshot 4 — Amazon US product page with floating widget | `downloads/seller-margin-scanner-widget-amazon.png` | ✅ 1280×800 |
 | Privacy policy | `seller-margin-scanner/privacy.html` | ✅ |
-| Submission ZIP | `downloads/seller-margin-scanner-v1.0.1.zip` | ✅ |
+| Submission ZIP | `downloads/seller-margin-scanner-v1.0.2.zip` | ✅ |
 
 > Chrome Web Store 스크린샷 규격: 1280×800 또는 640×400 PNG/JPEG. 스토어에는 최대 5장 등록 가능.
 
@@ -123,8 +123,7 @@ comparison searches.
 
 - **Free**: everything except CSV export; sourcing candidates capped at 5.
 - **Pro**: unlimited candidates + CSV export. Sold via **Gumroad** (`GUMROAD_URL` in `config.js`).
-- Before publishing: create the Gumroad product and paste its `product_id` into `config.js → GUMROAD_PRODUCT_ID`
-  (or confirm the permalink `seller-margin-pro`). Verification endpoint: `POST https://api.gumroad.com/v2/licenses/verify`.
+- Gumroad product is live at `https://goodpicklab.gumroad.com/l/seller-margin-pro`; `config.js → GUMROAD_PRODUCT_ID` holds its `product_id` (`kq3eA2ori8Fgt7uRmJxEEQ==`). Verification endpoint: `POST https://api.gumroad.com/v2/licenses/verify`.
 - Chrome Web Store 개인정보 처리방침 URL: `https://yunitop.github.io/seller-margin-scanner/privacy.html`
 
 ## 9. Review notes (심사 참고)
@@ -141,6 +140,7 @@ Chrome 웹 스토어에는 별도 키워드·태그 입력란이 없으며, 스�
 
 ## 11. Version history
 
+- **1.0.2 (2026-12-22)** — Gumroad live product `product_id` filled in `config.js` and version bumped for the Gumroad Content ZIP (v1.0.2). No permission or feature change (`activeTab` still removed). CWS submission stays at 1.0.1 while in review; resubmit 1.0.2 after approval.
 - **1.0.1 (2026-12-22)** — Removed the unused `activeTab` permission (Chrome Web Store policy: Purple Potassium).
   Store description rewritten to remove keyword/domain lists and use natural sentences (Chrome Web Store policy:
   Yellow Argon — keyword spam). No code or ZIP change (listing text only).
