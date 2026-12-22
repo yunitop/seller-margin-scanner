@@ -29,29 +29,32 @@ SellerMargin Pro is a zero-server Chrome extension that shows your real net prof
 Coupang product pages — instantly, in a minimal white floating widget.
 
 ■ See true profit before you source or list
-Open any product page on shopee.vn / .sg / .tw / .co.th / .com.my / .ph, lazada.vn, amazon.com, amazon.co.jp or
-coupang.com. SellerMargin Pro automatically reads the sale price, currency and product title, then calculates:
+Open any product page on a supported marketplace. SellerMargin Pro automatically reads the sale price, currency
+and product title, then calculates:
 
 • Net profit per unit
 • Net margin (%)
 • ROI (%) — net profit ÷ total cost
 • Break-even ROAS — the ROAS needed to cover COGS, platform fee, shipping, VAT/payment fee
 • Max ad spend (%) and full cost breakdown
-• Net profit converted into USD · KRW · VND · TWD · SGD · JPY (free live FX rates + offline fallback cache)
+• Net profit converted into six major currencies (USD, KRW, VND, TWD, SGD and JPY), with free live exchange
+  rates and an offline fallback cache
 
 ■ Built for how sellers actually work
-• Platform fee presets — Shopee 9.5%, Lazada 8.5%, Amazon 15%, Coupang 10.8% — all editable
+• Platform fee presets for each supported marketplace — all editable
 • Inputs for COGS, shipping/packaging, ad spend (%) and VAT/payment fee (%)
 • Settings are remembered between products and shared by the widget and popup
 • Collapse or close the widget at any time; reopen with one click
 
 ■ One-click sourcing workflow
 • Save any product as a sourcing candidate from the widget or popup (free plan: up to 5 saved candidates)
-• Reverse-search jump: use the product name to compare on AliExpress, Amazon, Shopee and Coupang in a new tab
-• Export your sourcing list to CSV (UTF-8 BOM — opens cleanly in Excel with Korean, Vietnamese, Chinese and Japanese)
+• Reverse-search jump: open a comparison search for the product name on AliExpress and other marketplaces in
+  a new tab
+• Export your sourcing list to CSV (UTF-8 BOM — opens cleanly in Excel with non-English text)
 
 ■ 5 languages, full UI
-English · 한국어 · Tiếng Việt · 繁體中文 (台灣/香港) · 日本語 — switch language anytime in the popup.
+The interface is available in English, Korean, Vietnamese, Traditional Chinese and Japanese. Switch language
+anytime in the popup.
 
 ■ Free & Pro
 • Free: full margin/ROAS calculator, live FX, widget, reverse search, up to 5 saved sourcing candidates
@@ -65,9 +68,14 @@ activate Pro, and the links you click. Read the full policy: privacy.html
 
 ■ Permissions used
 • storage — save calculator defaults, sourcing candidates, FX cache and license state locally
-• Content scripts on the 10 supported marketplaces — read the displayed product title & price to show the widget
-• open.er-api.com / cdn.jsdelivr.net — free exchange rates; api.gumroad.com — optional Pro license verification
+• Content scripts on the supported marketplaces — read the displayed product title and price to show the widget
+• Host permissions for the free exchange-rate API and its fallback mirror, plus Gumroad's license API — used only
+  to fetch exchange rates and to verify a Pro license when you activate one
 ```
+
+> Chrome Web Store 게시본과 같은 문구입니다(2,643자). 2026-12-22 키워드 스팸(`Yellow Argon`) 거부 대응으로 도메인·통화·언어·권한
+> 도메인을 슬래시/가운뎃점으로 나열하던 부분을 모두 자연스러운 영문 문장으로 바꿨습니다. 제목·요약은 매니페스트(패키지)에서
+> 오므로 이번에는 변경하지 않았고, ZIP/코드 변경도 없습니다(버전 1.0.1 그대로).
 
 ## 4. Single purpose statement
 
@@ -128,13 +136,14 @@ comparison searches.
 
 ## 10. Search keywords / tags
 
-`Shopee, Lazada, Amazon, Coupang, seller, margin calculator, profit calculator, ROAS, break-even ROAS, dropship,
-sourcing, e-commerce, Vietnam seller, Indonesia seller, Taiwan seller, Japan seller, 쇼피, 쿠팡, 아마존, 마진 계산기,
-lợi nhuận Shopee, 蝦皮 利潤計算, せどり 利益計算, 利益率 計算`
+Chrome 웹 스토어에는 별도 키워드·태그 입력란이 없으며, 스토어 메타데이터에 키워드를 나열하는 것은 키워드 스팸 정책 위반입니다.
+(2026-12-22 `Yellow Argon` 거부 사유.) 검색에 쓰일 용어는 제목·요약과 설명문 안의 자연스러운 영문 문장으로만 표현합니다.
 
 ## 11. Version history
 
 - **1.0.1 (2026-12-22)** — Removed the unused `activeTab` permission (Chrome Web Store policy: Purple Potassium).
+  Store description rewritten to remove keyword/domain lists and use natural sentences (Chrome Web Store policy:
+  Yellow Argon — keyword spam). No code or ZIP change (listing text only).
 
 - **1.0.0 (2026-12-21)** — Initial release: auto-detect widget on 10 marketplaces, margin/ROI/break-even ROAS
   calculator, 6-currency conversion with live FX + offline cache, 1-click sourcing candidates (free 5, Pro unlimited +
