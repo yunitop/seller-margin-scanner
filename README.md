@@ -28,7 +28,7 @@ max ad spend and 6-currency conversions in real time.
 - **Pro license UI** — Gumroad license verification (`POST https://api.gumroad.com/v2/licenses/verify`), stored
   locally, deactivatable per device.
 - **5-language UI** — English · 한국어 · Tiếng Việt · 繁體中文 (台灣/香港) · 日本語, switchable at any time.
-- **Minimal permissions** — `storage`, `activeTab` + host permissions only for FX/Gumroad APIs and the content-script
+- **Minimal permissions** — `storage` + host permissions only for FX/Gumroad APIs and the content-script
   matches for the 10 marketplaces. No `tabs`, no `<all_urls>`, no remote code.
 
 ## Install (unpacked, for development)
@@ -42,7 +42,7 @@ max ad spend and 6-currency conversions in real time.
 
 ```
 seller-margin-scanner/
-├── manifest.json          MV3 manifest (permissions: storage, activeTab)
+├── manifest.json          MV3 manifest (permissions: storage)
 ├── config.js              Gumroad product id / URL, free candidate limit
 ├── background.js          MV3 service worker — FX fetch + cache, Gumroad verify, tab opening allowlist
 ├── content.js             Auto-detect + parse product + floating Shadow DOM widget
@@ -98,7 +98,7 @@ Testing at `/workspace/.tools/chrome/chrome-linux64/chrome` (with `LD_LIBRARY_PA
 
 1. Create the Gumroad product and set `GUMROAD_PRODUCT_ID` (or keep permalink `seller-margin-pro`) in `config.js`.
 2. Privacy policy URL (already hosted via GitHub Pages): `https://yunitop.github.io/seller-margin-scanner/privacy.html` — paste it into the Chrome Web Store privacy tab.
-3. Build the ZIP (`tools/build_zip.py` → `downloads/seller-margin-scanner-v1.0.0.zip`).
+3. Build the ZIP (`tools/build_zip.py` → `downloads/seller-margin-scanner-v1.0.1.zip`).
 4. Upload the 1280×800 PNG screenshots from `downloads/seller-margin-scanner-*.png`.
 5. Use the copy and permission justifications in `STORE_LISTING.md`.
 

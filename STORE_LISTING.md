@@ -1,8 +1,8 @@
 # SellerMargin Pro — Chrome Web Store 등록 패키지
 
 > 상품명: **SellerMargin Pro — Shopee · Amazon · Coupang · Lazada Margin Scanner**
-> 버전: 1.0.0 · 카테고리: Productivity → Tools (보조: Shopping)
-> 제출 ZIP: `downloads/seller-margin-scanner-v1.0.0.zip`
+> 버전: 1.0.1 · 카테고리: Productivity → Tools (보조: Shopping)
+> 제출 ZIP: `downloads/seller-margin-scanner-v1.0.1.zip`
 > 개인정보 처리방침: `privacy.html` — 공개 URL: **https://yunitop.github.io/seller-margin-scanner/privacy.html** (GitHub Pages, HTTP 200 확인), 확장프로그램 내 `chrome-extension://<id>/privacy.html`
 > GitHub: https://github.com/yunitop/seller-margin-scanner (public)
 
@@ -65,7 +65,6 @@ activate Pro, and the links you click. Read the full policy: privacy.html
 
 ■ Permissions used
 • storage — save calculator defaults, sourcing candidates, FX cache and license state locally
-• activeTab — read the current product page when you open the popup
 • Content scripts on the 10 supported marketplaces — read the displayed product title & price to show the widget
 • open.er-api.com / cdn.jsdelivr.net — free exchange rates; api.gumroad.com — optional Pro license verification
 ```
@@ -83,7 +82,6 @@ comparison searches.
 | Permission | Justification to paste |
 | --- | --- |
 | `storage` | Stores the user's calculator defaults, saved sourcing candidates, cached exchange rates and optional Pro license record locally in chrome.storage.local. No data leaves the browser. |
-| `activeTab` | When the user clicks the extension popup, it reads the active tab so it can show the detected product from the product page. |
 | Host permission `https://open.er-api.com/*` | Fetches free public USD exchange rates to convert net profit into USD, KRW, VND, TWD, SGD and JPY. |
 | Host permission `https://cdn.jsdelivr.net/*` | Fallback exchange-rate mirror (currency-api) when the primary rate endpoint is unreachable. |
 | Host permission `https://api.gumroad.com/*` | Verifies the user's Gumroad license key when they choose to activate Pro. |
@@ -109,7 +107,7 @@ comparison searches.
 | Screenshot 3 — Coupang KR product page with floating widget | `downloads/seller-margin-scanner-widget-coupang.png` | ✅ 1280×800 |
 | Screenshot 4 — Amazon US product page with floating widget | `downloads/seller-margin-scanner-widget-amazon.png` | ✅ 1280×800 |
 | Privacy policy | `seller-margin-scanner/privacy.html` | ✅ |
-| Submission ZIP | `downloads/seller-margin-scanner-v1.0.0.zip` | ✅ |
+| Submission ZIP | `downloads/seller-margin-scanner-v1.0.1.zip` | ✅ |
 
 > Chrome Web Store 스크린샷 규격: 1280×800 또는 640×400 PNG/JPEG. 스토어에는 최대 5장 등록 가능.
 
@@ -135,6 +133,8 @@ sourcing, e-commerce, Vietnam seller, Indonesia seller, Taiwan seller, Japan sel
 lợi nhuận Shopee, 蝦皮 利潤計算, せどり 利益計算, 利益率 計算`
 
 ## 11. Version history
+
+- **1.0.1 (2026-12-22)** — Removed the unused `activeTab` permission (Chrome Web Store policy: Purple Potassium).
 
 - **1.0.0 (2026-12-21)** — Initial release: auto-detect widget on 10 marketplaces, margin/ROI/break-even ROAS
   calculator, 6-currency conversion with live FX + offline cache, 1-click sourcing candidates (free 5, Pro unlimited +

@@ -473,7 +473,7 @@ test('i18n t() interpolation, fallback and resolveLang', () => {
 test('manifest is valid MV3 with minimal permissions and all 10 sites', () => {
   const mf = JSON.parse(readFileSync(path.join(rootDir, 'manifest.json'), 'utf8'));
   assert.equal(mf.manifest_version, 3);
-  assert.deepEqual(mf.permissions.slice().sort(), ['activeTab', 'storage']);
+  assert.deepEqual(mf.permissions.slice().sort(), ['storage']);
   assert.equal(mf.host_permissions.includes('https://open.er-api.com/*'), true);
   assert.equal(mf.host_permissions.includes('https://api.gumroad.com/*'), true);
   assert.equal(mf.background.service_worker, 'background.js');

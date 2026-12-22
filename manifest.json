@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "SellerMargin Pro — Shopee · Amazon · Coupang · Lazada Margin Scanner",
   "short_name": "SellerMargin Pro",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Real-time net profit, margin, ROI, break-even ROAS & FX for Shopee, Lazada, Amazon and Coupang sellers. 5 languages.",
   "icons": {
     "16": "icons/icon16.png",
@@ -21,7 +21,7 @@
   "background": {
     "service_worker": "background.js"
   },
-  "permissions": ["storage", "activeTab"],
+  "permissions": ["storage"],
   "host_permissions": [
     "https://open.er-api.com/*",
     "https://cdn.jsdelivr.net/*",

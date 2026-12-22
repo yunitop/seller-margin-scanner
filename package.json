@@ -1,6 +1,6 @@
 {
   "name": "seller-margin-scanner",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "SellerMargin Pro — Shopee · Amazon · Coupang · Lazada profit & ROAS scanner (Chrome MV3 extension)",
   "scripts": {
